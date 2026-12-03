@@ -1,7 +1,7 @@
 /* 데일리 할 일 — 오프라인 캐시 서비스 워커
    · 네트워크 우선, 실패하면 캐시
    · 동기화 API(api.github.com)와 그 밖의 외부 요청은 가로채지 않습니다. */
-const CACHE = 'daily-todo-v1';
+const CACHE = 'daily-todo-v2';
 const ASSETS = [
   './',
   './index.html',

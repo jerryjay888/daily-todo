@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>데일리 할 일</title>
+<meta name="app-build" content="2026-12-03-catcal-fs">
 <meta name="theme-color" content="#f4f5f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,6 +40,10 @@
     --shadow-lg:0 24px 60px -24px rgba(16,20,40,.42);
     --radius:18px;
     --safe-b:env(safe-area-inset-bottom, 0px);
+    /* 글씨 크기 (설정에서 조절, 이 기기에만 저장) */
+    --fs-scale:1;
+    --fs-task:1;
+    --fs-memo:1;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -74,7 +79,7 @@
     background-image:radial-gradient(900px 340px at 50% -140px, var(--accent-soft) 0%, rgba(0,0,0,0) 70%);
     background-repeat:no-repeat;
     color:var(--text);
-    font-size:15px;
+    font-size:calc(15px * var(--fs-scale));
     line-height:1.45;
     min-height:100vh;
     min-height:100dvh;
@@ -116,7 +121,7 @@
     box-shadow:0 4px 10px -4px rgba(91,91,214,.7);
   }
   .brand-name{
-    margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em;
+    margin:0; font-size:calc(17px * var(--fs-scale)); font-weight:800; letter-spacing:-.02em;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .top-actions{display:flex; align-items:center; gap:6px; flex:none;}
@@ -124,7 +129,7 @@
     display:inline-flex; align-items:center; gap:6px;
     height:38px; padding:0 13px; border-radius:999px;
     border:1px solid var(--border); background:var(--surface);
-    color:var(--text); font-size:13px; font-weight:700; cursor:pointer;
+    color:var(--text); font-size:calc(13px * var(--fs-scale)); font-weight:700; cursor:pointer;
     box-shadow:var(--shadow); transition:transform .12s ease, background .15s ease;
   }
   .pill-btn:active{transform:scale(.97);}
@@ -138,7 +143,7 @@
   .warn-banner{
     margin:0 0 10px; padding:10px 12px; border-radius:12px;
     background:var(--urgent-soft); border:1px solid var(--urgent-border);
-    color:var(--urgent); font-size:12.5px; font-weight:600; line-height:1.5;
+    color:var(--urgent); font-size:calc(12.5px * var(--fs-scale)); font-weight:600; line-height:1.5;
   }
 
   /* ---------- 날짜 ---------- */
@@ -156,8 +161,8 @@
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:1px; padding:4px 0; min-height:44px; pointer-events:none;
   }
-  .date-main{font-size:19px; font-weight:800; letter-spacing:-.02em;}
-  .date-sub{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--muted-2); letter-spacing:.01em;}
+  .date-main{font-size:calc(19px * var(--fs-scale)); font-weight:800; letter-spacing:-.02em;}
+  .date-sub{display:inline-flex; align-items:center; gap:5px; font-size:calc(11.5px * var(--fs-scale)); font-weight:600; color:var(--muted-2); letter-spacing:.01em;}
   .date-sub .ico svg{width:12px; height:12px; opacity:.8;}
   .date-input{
     position:absolute; inset:0; width:100%; height:100%;
@@ -178,9 +183,9 @@
   /* ---------- 진행률 ---------- */
   .progress{padding:14px 16px 13px; margin-bottom:12px;}
   .progress-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
-  .progress-title{font-size:12.5px; font-weight:700; color:var(--muted); letter-spacing:.02em;}
-  .progress-count{font-size:12.5px; font-weight:600; color:var(--muted-2); font-variant-numeric:tabular-nums;}
-  .progress-count b{font-size:16px; font-weight:800; color:var(--text);}
+  .progress-title{font-size:calc(12.5px * var(--fs-scale)); font-weight:700; color:var(--muted); letter-spacing:.02em;}
+  .progress-count{font-size:calc(12.5px * var(--fs-scale)); font-weight:600; color:var(--muted-2); font-variant-numeric:tabular-nums;}
+  .progress-count b{font-size:calc(16px * var(--fs-scale)); font-weight:800; color:var(--text);}
   .bar{
     margin-top:9px; height:8px; border-radius:999px; background:var(--surface-3);
     overflow:hidden;
@@ -191,7 +196,7 @@
     transition:width .35s cubic-bezier(.4,0,.2,1), background .25s ease;
   }
   .bar-fill.full{background:linear-gradient(90deg, #10b981, #34d399);}
-  .progress-note{margin:9px 0 0; font-size:12px; color:var(--muted-2); font-weight:600;}
+  .progress-note{margin:9px 0 0; font-size:calc(12px * var(--fs-scale)); color:var(--muted-2); font-weight:600;}
 
   /* ---------- 입력 ---------- */
   .add-card{padding:12px; margin-bottom:12px;}
@@ -200,14 +205,14 @@
     flex:1; min-width:0; height:48px; padding:0 14px;
     border:1px solid var(--border); border-radius:14px;
     background:var(--surface-2); color:var(--text);
-    font-size:17px; font-weight:500; outline:none;
+    font-size:calc(17px * var(--fs-scale)); font-weight:500; outline:none;
     transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
   }
   .todo-input::placeholder{color:var(--muted-2); font-weight:500;}
   .todo-input:focus{border-color:var(--accent); background:var(--surface); box-shadow:0 0 0 3px var(--accent-ring);}
   .add-btn{
     height:48px; padding:0 20px; flex:none; border:0; border-radius:14px;
-    background:var(--accent); color:#fff; font-size:15px; font-weight:800;
+    background:var(--accent); color:#fff; font-size:calc(15px * var(--fs-scale)); font-weight:800;
     cursor:pointer; box-shadow:0 8px 18px -10px rgba(91,91,214,.9);
     transition:transform .12s ease, background .15s ease;
   }
@@ -223,7 +228,7 @@
     display:inline-flex; align-items:center; gap:6px;
     height:34px; padding:0 12px; border-radius:999px;
     border:1px solid var(--border); background:var(--surface-2);
-    color:var(--muted); font-size:13px; font-weight:700;
+    color:var(--muted); font-size:calc(13px * var(--fs-scale)); font-weight:700;
     cursor:pointer; white-space:nowrap;
     transition:transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease;
   }
@@ -249,13 +254,13 @@
     display:inline-flex; align-items:center; gap:6px; flex:none;
     height:33px; padding:0 11px; border-radius:999px;
     border:1px solid var(--border); background:var(--surface);
-    color:var(--muted); font-size:12.5px; font-weight:700; cursor:pointer;
+    color:var(--muted); font-size:calc(12.5px * var(--fs-scale)); font-weight:700; cursor:pointer;
     transition:transform .12s ease, background .15s ease, color .15s ease;
   }
   .fchip:active{transform:scale(.96);}
   .fchip .dot{width:6px; height:6px; border-radius:50%; background:var(--border-strong); flex:none;}
   .fchip-count{
-    font-size:11px; font-weight:800; color:var(--muted-2);
+    font-size:calc(11px * var(--fs-scale)); font-weight:800; color:var(--muted-2);
     background:var(--surface-3); border-radius:999px; padding:1px 6px;
     font-variant-numeric:tabular-nums;
   }
@@ -300,7 +305,7 @@
   }
   .todo-body{flex:1; min-width:0; padding:3px 2px 2px 2px;}
   .todo-text{
-    font-size:15px; font-weight:600; line-height:1.42; color:var(--text);
+    font-size:calc(15px * var(--fs-scale) * var(--fs-task)); font-weight:600; line-height:1.42; color:var(--text);
     word-break:break-word; white-space:pre-wrap;
     transition:color .2s ease;
   }
@@ -316,14 +321,14 @@
   .todo-meta{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:6px;}
   .badge{
     display:inline-flex; align-items:center; height:18px; padding:0 7px;
-    border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.01em;
+    border-radius:999px; font-size:calc(10.5px * var(--fs-scale)); font-weight:800; letter-spacing:.01em;
   }
   .urgent-badge{background:var(--urgent); color:#fff;}
   .cat-pill{
     display:inline-flex; align-items:center; gap:5px;
     height:18px; padding:0 8px 0 7px; border-radius:999px;
     background:var(--surface-2); border:1px solid var(--border);
-    font-size:10.5px; font-weight:700; color:var(--muted);
+    font-size:calc(10.5px * var(--fs-scale)); font-weight:700; color:var(--muted);
   }
   .cat-pill .dot{width:6px; height:6px; border-radius:50%; flex:none;}
   .cat-pill.muted{color:var(--muted-2);}
@@ -347,7 +352,7 @@
     width:100%; height:44px; padding:0 12px;
     border:1px solid var(--border); border-radius:12px;
     background:var(--surface-2); color:var(--text);
-    font-size:17px; font-weight:600; outline:none;
+    font-size:calc(17px * var(--fs-scale)); font-weight:600; outline:none;
   }
   .edit-input:focus{border-color:var(--accent); background:var(--surface); box-shadow:0 0 0 3px var(--accent-ring);}
   .edit-opts{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
@@ -355,15 +360,15 @@
   .mini-btn{
     height:36px; padding:0 14px; border-radius:11px;
     border:1px solid var(--border); background:var(--surface-2);
-    color:var(--muted); font-size:13px; font-weight:700; cursor:pointer;
+    color:var(--muted); font-size:calc(13px * var(--fs-scale)); font-weight:700; cursor:pointer;
   }
   .mini-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
 
   /* ---------- 빈 상태 ---------- */
   .empty{text-align:center; padding:26px 14px 24px; color:var(--muted);}
   .empty-emoji{font-size:30px; line-height:1; margin-bottom:10px; opacity:.9;}
-  .empty-title{margin:0 0 4px; font-size:14.5px; font-weight:700; color:var(--muted);}
-  .empty-sub{margin:0; font-size:12.5px; color:var(--muted-2); font-weight:500;}
+  .empty-title{margin:0 0 4px; font-size:calc(14.5px * var(--fs-scale)); font-weight:700; color:var(--muted);}
+  .empty-sub{margin:0; font-size:calc(12.5px * var(--fs-scale)); color:var(--muted-2); font-weight:500;}
 
   /* ---------- 도구 ---------- */
   .tools{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
@@ -371,7 +376,7 @@
     display:inline-flex; align-items:center; gap:7px;
     height:40px; padding:0 14px; border-radius:12px;
     border:1px dashed var(--border-strong); background:transparent;
-    color:var(--muted); font-size:13px; font-weight:700; cursor:pointer;
+    color:var(--muted); font-size:calc(13px * var(--fs-scale)); font-weight:700; cursor:pointer;
     transition:background .15s ease, color .15s ease, border-color .15s ease;
   }
   .tool-btn:hover{background:var(--surface-2); color:var(--text); border-color:var(--accent);}
@@ -379,19 +384,19 @@
   /* ---------- 메모 ---------- */
   .memo-card{padding:13px 16px 10px; margin-top:16px;}
   .memo-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;}
-  .memo-label{font-size:12.5px; font-weight:800; color:var(--muted); letter-spacing:.02em;}
-  .memo-status{font-size:11px; font-weight:600; color:var(--muted-2);}
+  .memo-label{font-size:calc(12.5px * var(--fs-scale)); font-weight:800; color:var(--muted); letter-spacing:.02em;}
+  .memo-status{font-size:calc(11px * var(--fs-scale)); font-weight:600; color:var(--muted-2);}
   .memo-input{
     display:block; width:100%; min-height:72px; padding:6px 0 8px;
     border:0; background:transparent; color:var(--text);
-    font-size:17px; line-height:1.55; font-weight:500; outline:none;
+    font-size:calc(17px * var(--fs-scale) * var(--fs-memo)); line-height:1.55; font-weight:500; outline:none;
     resize:vertical;
   }
   .memo-input::placeholder{color:var(--muted-2); font-weight:500;}
 
   .footer-note{
     margin:20px 0 0; text-align:center;
-    font-size:11.5px; line-height:1.7; color:var(--muted-2); font-weight:500;
+    font-size:calc(11.5px * var(--fs-scale)); line-height:1.7; color:var(--muted-2); font-weight:500;
   }
   .footer-note b{color:var(--muted); font-weight:700;}
 
@@ -403,7 +408,7 @@
     max-width:calc(100vw - 36px);
     padding:11px 15px; border-radius:14px;
     background:#1c1f2b; color:#fff;
-    font-size:13px; font-weight:600; line-height:1.4;
+    font-size:calc(13px * var(--fs-scale)); font-weight:600; line-height:1.4;
     box-shadow:0 16px 40px -14px rgba(0,0,0,.55);
     opacity:0; pointer-events:none;
     transition:opacity .2s ease, transform .2s ease;
@@ -411,7 +416,7 @@
   .toast.show{opacity:1; transform:translate(-50%, 0); pointer-events:auto;}
   .toast-btn{
     border:0; background:transparent; color:#a8a6ff;
-    font-size:13px; font-weight:800; padding:2px 0; cursor:pointer; flex:none;
+    font-size:calc(13px * var(--fs-scale)); font-weight:800; padding:2px 0; cursor:pointer; flex:none;
   }
 
   /* ---------- 시트 ---------- */
@@ -436,18 +441,18 @@
   @keyframes slideUp{from{transform:translateY(26px); opacity:.4;} to{transform:none; opacity:1;}}
   .sheet-grip{width:40px; height:4px; border-radius:99px; background:var(--border-strong); margin:2px auto 8px;}
   .sheet-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px;}
-  .sheet-title{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em;}
-  .sheet-message{margin:8px 0 0; font-size:13.5px; line-height:1.6; color:var(--muted); font-weight:500;}
+  .sheet-title{margin:0; font-size:calc(17px * var(--fs-scale)); font-weight:800; letter-spacing:-.02em;}
+  .sheet-message{margin:8px 0 0; font-size:calc(13.5px * var(--fs-scale)); line-height:1.6; color:var(--muted); font-weight:500;}
   .sheet-section{margin-top:20px;}
-  .sheet-section h3{margin:0 0 4px; font-size:12.5px; font-weight:800; color:var(--muted); letter-spacing:.02em;}
+  .sheet-section h3{margin:0 0 4px; font-size:calc(12.5px * var(--fs-scale)); font-weight:800; color:var(--muted); letter-spacing:.02em;}
   .sec-head{display:flex; align-items:center; justify-content:space-between; gap:10px;}
   .text-btn{
     display:inline-flex; align-items:center; gap:4px;
     height:32px; padding:0 9px; border-radius:9px; border:0; background:transparent;
-    color:var(--accent); font-size:12.5px; font-weight:800; cursor:pointer;
+    color:var(--accent); font-size:calc(12.5px * var(--fs-scale)); font-weight:800; cursor:pointer;
   }
   .text-btn:hover{background:var(--accent-soft);}
-  .hint{margin:4px 0 10px; font-size:11.5px; line-height:1.6; color:var(--muted-2); font-weight:500;}
+  .hint{margin:4px 0 10px; font-size:calc(11.5px * var(--fs-scale)); line-height:1.6; color:var(--muted-2); font-weight:500;}
   .hint.stat{margin:10px 0 0;}
 
   .cat-list{display:flex; flex-direction:column; gap:7px;}
@@ -469,7 +474,7 @@
     flex:1; min-width:0; height:36px; padding:0 8px;
     border:1px solid transparent; border-radius:9px;
     background:transparent; color:var(--text);
-    font-size:16px; font-weight:700; outline:none;
+    font-size:calc(16px * var(--fs-scale)); font-weight:700; outline:none;
   }
   .cat-name:focus{background:var(--surface); border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ring);}
 
@@ -479,7 +484,7 @@
     display:inline-flex; align-items:center; justify-content:center; gap:7px;
     height:44px; padding:0 14px; border-radius:12px;
     border:1px solid var(--border); background:var(--surface-2);
-    color:var(--text); font-size:13.5px; font-weight:700; cursor:pointer;
+    color:var(--text); font-size:calc(13.5px * var(--fs-scale)); font-weight:700; cursor:pointer;
     transition:background .15s ease, border-color .15s ease, transform .12s ease;
   }
   .btn:active{transform:scale(.98);}
@@ -495,16 +500,16 @@
     width:100%; height:42px; padding:0 12px;
     border:1px solid var(--border); border-radius:12px;
     background:var(--surface-2); color:var(--text);
-    font-size:16px; font-weight:600; outline:none;
+    font-size:calc(16px * var(--fs-scale)); font-weight:600; outline:none;
   }
   .sync-field:focus{background:var(--surface); border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ring);}
-  .sync-field::placeholder{color:var(--muted-2); font-weight:500; font-size:14px;}
+  .sync-field::placeholder{color:var(--muted-2); font-weight:500; font-size:calc(14px * var(--fs-scale));}
   .sync-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
   .sync-state{
     display:flex; align-items:center; gap:8px;
     padding:9px 12px; border-radius:12px;
     background:var(--surface-2); border:1px solid var(--border);
-    font-size:12px; font-weight:700; color:var(--muted);
+    font-size:calc(12px * var(--fs-scale)); font-weight:700; color:var(--muted);
   }
   .sync-state .dot-live{width:8px; height:8px; border-radius:99px; background:var(--done); flex:none;}
   .sync-state.on .dot-live{background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,.16);}
@@ -513,23 +518,23 @@
   .sync-state .grow{flex:1; min-width:0; word-break:break-all;}
   .sync-code{
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:11.5px; font-weight:600; color:var(--text);
+    font-size:calc(11.5px * var(--fs-scale)); font-weight:600; color:var(--text);
     background:var(--surface-3); padding:1px 5px; border-radius:6px;
   }
-  .sync-link{display:inline-block; margin-top:2px; color:var(--accent); font-size:11.5px; font-weight:700; text-decoration:none;}
+  .sync-link{display:inline-block; margin-top:2px; color:var(--accent); font-size:calc(11.5px * var(--fs-scale)); font-weight:700; text-decoration:none;}
   .sync-link:hover{text-decoration:underline;}
-  .sync-msg{margin:7px 0 0; font-size:11.5px; font-weight:600; color:var(--muted-2); min-height:16px; line-height:1.5;}
+  .sync-msg{margin:7px 0 0; font-size:calc(11.5px * var(--fs-scale)); font-weight:600; color:var(--muted-2); min-height:16px; line-height:1.5;}
   .sync-msg.err{color:var(--urgent);}
 
   .sheet-actions{display:flex; gap:8px; margin-top:18px;}
-  .sheet-actions .btn{flex:1; height:46px; font-size:14px;}
+  .sheet-actions .btn{flex:1; height:46px; font-size:calc(14px * var(--fs-scale));}
 
-  .field-label{display:block; margin:14px 0 6px; font-size:12px; font-weight:700; color:var(--muted);}
+  .field-label{display:block; margin:14px 0 6px; font-size:calc(12px * var(--fs-scale)); font-weight:700; color:var(--muted);}
   .select{
     width:100%; height:44px; padding:0 12px;
     border:1px solid var(--border); border-radius:12px;
     background:var(--surface-2); color:var(--text);
-    font-size:16px; font-weight:600; outline:none;
+    font-size:calc(16px * var(--fs-scale)); font-weight:600; outline:none;
   }
   .select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ring);}
 
@@ -537,7 +542,7 @@
   .calendar-sheet{max-width:460px;}
   .cal-head{display:flex; align-items:center; gap:6px; margin:8px 0 8px;}
   .cal-title{
-    flex:1; text-align:center; font-size:15.5px; font-weight:800;
+    flex:1; text-align:center; font-size:calc(15.5px * var(--fs-scale)); font-weight:800;
     letter-spacing:-.01em; font-variant-numeric:tabular-nums;
   }
   .cal-nav{
@@ -550,17 +555,17 @@
   .cal-today{
     height:32px; flex:none; padding:0 10px; border-radius:999px;
     border:1px solid var(--border); background:var(--surface-2);
-    color:var(--muted); font-size:12px; font-weight:800; cursor:pointer;
+    color:var(--muted); font-size:calc(12px * var(--fs-scale)); font-weight:800; cursor:pointer;
   }
   .cal-week{display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin:2px 0;}
-  .cal-week span{text-align:center; font-size:11px; font-weight:700; color:var(--muted-2); padding:3px 0;}
+  .cal-week span{text-align:center; font-size:calc(11px * var(--fs-scale)); font-weight:700; color:var(--muted-2); padding:3px 0;}
   .cal-week span.sun{color:var(--urgent);}
   .cal-week span.sat{color:var(--accent);}
   .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:2px;}
   .cal-cell{
     position:relative; display:flex; flex-direction:column; align-items:center; gap:3px;
     min-height:46px; padding:4px 0 5px; border:1px solid transparent; border-radius:12px;
-    background:transparent; color:var(--text); font-size:13.5px; font-weight:700;
+    background:transparent; color:var(--text); font-size:calc(13.5px * var(--fs-scale)); font-weight:700;
     cursor:pointer; transition:background .12s ease, box-shadow .12s ease;
   }
   .cal-cell:hover{background:var(--surface-2);}
@@ -582,10 +587,43 @@
   .cal-legend{
     display:flex; flex-wrap:wrap; gap:14px; align-items:center;
     margin:12px 0 2px; padding-top:10px; border-top:1px solid var(--border);
-    font-size:11.5px; font-weight:600; color:var(--muted-2);
+    font-size:calc(11.5px * var(--fs-scale)); font-weight:600; color:var(--muted-2);
   }
   .cal-legend span{display:inline-flex; align-items:center; gap:5px;}
-  .cal-hint{margin:8px 0 0; font-size:11.5px; color:var(--muted-2); font-weight:500; text-align:center;}
+  .cal-hint{margin:8px 0 0; font-size:calc(11.5px * var(--fs-scale)); color:var(--muted-2); font-weight:500; text-align:center;}
+
+  /* PC 우측 패널 달력 (2단 레이아웃에서 메모 아래) */
+  .side-cal{display:none;}
+
+  /* ---------- 글씨 크기 ---------- */
+  .fs-list{display:flex; flex-direction:column; gap:8px;}
+  .fs-row{
+    display:flex; align-items:center; gap:8px;
+    padding:8px 10px; border:1px solid var(--border); border-radius:14px;
+    background:var(--surface-2);
+  }
+  .fs-label{flex:1; min-width:66px; font-size:calc(12.5px * var(--fs-scale)); font-weight:700; color:var(--text);}
+  .fs-ctl{
+    flex:none; width:30px; height:30px; padding:0; border-radius:9px;
+    border:1px solid var(--border); background:var(--surface); color:var(--muted);
+    font-size:calc(16px * var(--fs-scale)); font-weight:800; line-height:1;
+    display:grid; place-items:center; cursor:pointer;
+  }
+  .fs-ctl:active{transform:scale(.94);}
+  .fs-slider{flex:2 1 80px; min-width:70px; height:26px; margin:0; accent-color:var(--accent); cursor:pointer;}
+  .fs-val{
+    flex:none; min-width:38px; text-align:right;
+    font-size:calc(12px * var(--fs-scale)); font-weight:800; color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .fs-preview{
+    display:flex; flex-direction:column; gap:7px; margin-top:10px;
+    padding:11px 12px; border:1px dashed var(--border-strong); border-radius:14px;
+    background:var(--surface);
+  }
+  .fs-preview-task{font-size:calc(15px * var(--fs-scale) * var(--fs-task)); font-weight:600; line-height:1.42; color:var(--text);}
+  .fs-preview-memo{font-size:calc(17px * var(--fs-scale) * var(--fs-memo)); font-weight:500; line-height:1.55; color:var(--muted);}
+  .fs-reset{margin-top:10px;}
   @media (max-height:620px){
     .cal-cell{min-height:38px; padding:3px 0 3px; gap:2px;}
     .cal-num{width:24px; height:24px;}
@@ -616,8 +654,12 @@
     .col-side{grid-area:side; min-width:0; position:sticky; top:80px;}
     .memo-card{margin-top:0;}
     .memo-input{min-height:200px;}
+    .side-cal{display:block; padding:13px 16px 10px; margin-top:16px;}
+    .side-cal .cal-head{margin:6px 0 4px;}
+    .side-cal .cal-cell{min-height:42px; padding:3px 0 4px; gap:2px;}
+    .side-cal .cal-legend{margin:10px 0 0; padding-top:8px; gap:10px;}
     .footer-note{text-align:left;}
-    .brand-name{font-size:19px;}
+    .brand-name{font-size:calc(19px * var(--fs-scale));}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important;}
@@ -706,6 +748,8 @@
         </div>
         <textarea class="memo-input" id="memoInput" rows="3" placeholder="이 날의 메모를 자유롭게 적어두세요" aria-label="메모"></textarea>
       </section>
+
+      <section class="card side-cal" id="sideCal" aria-label="월간 달력"></section>
 
       <p class="footer-note">모든 내용은 이 기기에 자동 저장됩니다.<br>다른 기기와 맞추려면 <b>설정 → 기기 간 동기화</b>를 켜세요.<br>백업은 설정에서 JSON으로 내려받거나 복원할 수 있어요.</p>
     </aside>
@@ -1058,6 +1102,7 @@
     tools: $('#tools'),
     memoInput: $('#memoInput'),
     memoStatus: $('#memoStatus'),
+    sideCal: $('#sideCal'),
     toast: $('#toast'),
     storageWarn: $('#storageWarn')
   };
@@ -1495,6 +1540,134 @@
   }
 
   /* =====================================================
+     글씨 크기 (이 기기에만 저장 — Gist 동기화 대상 아님)
+     --fs-scale(전체) × --fs-task/--fs-memo(항목별)
+  ===================================================== */
+  var FONT_KEY = 'dts_font';
+  var FONT_LIMITS = { scale: [0.85, 1.3], task: [0.85, 1.4], memo: [0.85, 1.4] };
+  var FONT_KEYS = ['scale', 'task', 'memo'];
+  var FONT_DEFAULT = { scale: 1, task: 1, memo: 1 };
+  var fontCfg = { scale: 1, task: 1, memo: 1 };
+
+  function clampNum(v, lo, hi, dflt) {
+    var n = parseFloat(v);
+    if (!isFinite(n)) return dflt;
+    return Math.min(hi, Math.max(lo, n));
+  }
+
+  function readFontCfg() {
+    var out = { scale: 1, task: 1, memo: 1 };
+    var raw = lsGet(FONT_KEY);
+    if (!raw) return out;
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') return out;
+    FONT_KEYS.forEach(function (k) {
+      out[k] = Math.round(clampNum(o[k], FONT_LIMITS[k][0], FONT_LIMITS[k][1], 1) * 100) / 100;
+    });
+    return out;
+  }
+
+  function saveFontCfg() {
+    lsSet(FONT_KEY, JSON.stringify({ scale: fontCfg.scale, task: fontCfg.task, memo: fontCfg.memo }));
+  }
+
+  function applyFontCfg() {
+    var de = document.documentElement;
+    de.style.setProperty('--fs-scale', String(fontCfg.scale));
+    de.style.setProperty('--fs-task', String(fontCfg.task));
+    de.style.setProperty('--fs-memo', String(fontCfg.memo));
+    de.setAttribute('data-fs', FONT_KEYS.map(function (k) { return Math.round(fontCfg[k] * 100); }).join('/'));
+  }
+
+  function setFontValue(key, value) {
+    if (!FONT_LIMITS[key]) return;
+    var lim = FONT_LIMITS[key];
+    fontCfg[key] = Math.round(clampNum(value, lim[0], lim[1], 1) * 100) / 100;
+    saveFontCfg();
+    applyFontCfg();
+    if (typeof window.__plannerRefreshFont === 'function') window.__plannerRefreshFont();
+  }
+
+  function resetFontCfg() {
+    fontCfg = { scale: FONT_DEFAULT.scale, task: FONT_DEFAULT.task, memo: FONT_DEFAULT.memo };
+    saveFontCfg();
+    applyFontCfg();
+    if (typeof window.__plannerRefreshFont === 'function') window.__plannerRefreshFont();
+  }
+
+  fontCfg = readFontCfg();
+
+  /* 설정 시트의 ‘글씨 크기’ 섹션 */
+  function buildFontSection() {
+    var sec = el('section', { class: 'sheet-section', id: 'fontSection' });
+    sec.appendChild(el('h3', {}, ['글씨 크기']));
+    sec.appendChild(el('p', { class: 'hint' }, ['이 기기에만 저장돼요. 폰·PC에서 각각 편한 크기로 맞춰두면 그대로 유지됩니다. 움직이면 바로 반영돼요.']));
+
+    var list = el('div', { class: 'fs-list' });
+    var controls = {};
+    var rows = [
+      { key: 'scale', label: '전체 크기' },
+      { key: 'task', label: '할 일 글씨' },
+      { key: 'memo', label: '메모 글씨' }
+    ];
+
+    rows.forEach(function (spec) {
+      var lim = FONT_LIMITS[spec.key];
+      var slider = el('input', {
+        type: 'range', class: 'fs-slider',
+        min: String(Math.round(lim[0] * 100)), max: String(Math.round(lim[1] * 100)), step: '5',
+        'aria-label': spec.label + ' (%)', 'data-fs-slider': spec.key
+      });
+      var val = el('output', { class: 'fs-val', 'data-fs-val': spec.key });
+      var minus = el('button', { type: 'button', class: 'fs-ctl', 'aria-label': spec.label + ' 줄이기', 'data-fs-step': spec.key + ':down' }, ['\u2212']);
+      var plus = el('button', { type: 'button', class: 'fs-ctl', 'aria-label': spec.label + ' 키우기', 'data-fs-step': spec.key + ':up' }, ['+']);
+
+      function setPct(pct) {
+        var l = FONT_LIMITS[spec.key];
+        var clamped = Math.min(l[1], Math.max(l[0], pct / 100));
+        setFontValue(spec.key, Math.round(clamped * 100) / 100);
+      }
+      slider.addEventListener('input', function () { setPct(Number(slider.value)); });
+      minus.addEventListener('click', function () { setPct(Math.round(fontCfg[spec.key] * 100) - 5); });
+      plus.addEventListener('click', function () { setPct(Math.round(fontCfg[spec.key] * 100) + 5); });
+
+      list.appendChild(el('div', { class: 'fs-row', 'data-fs': spec.key }, [
+        el('span', { class: 'fs-label' }, [spec.label]),
+        minus, slider, plus, val
+      ]));
+      controls[spec.key] = { slider: slider, val: val };
+    });
+
+    sec.appendChild(list);
+
+    sec.appendChild(el('div', { class: 'fs-preview', 'aria-hidden': 'true' }, [
+      el('div', { class: 'fs-preview-task' }, ['할 일 글씨 미리보기']),
+      el('div', { class: 'fs-preview-memo' }, ['메모 글씨 미리보기'])
+    ]));
+
+    var resetBtn = el('button', { type: 'button', class: 'btn ghost wide fs-reset' }, ['글씨 크기 초기화']);
+    resetBtn.addEventListener('click', function () {
+      resetFontCfg();
+      toast('글씨 크기를 기본값으로 되돌렸어요');
+    });
+    sec.appendChild(resetBtn);
+
+    function refresh() {
+      FONT_KEYS.forEach(function (k) {
+        var c = controls[k];
+        if (!c) return;
+        var pct = String(Math.round(fontCfg[k] * 100));
+        if (c.slider.value !== pct) c.slider.value = pct;
+        c.val.textContent = pct + '%';
+      });
+    }
+    refresh();
+
+    return { root: sec, refresh: refresh };
+  }
+
+  /* =====================================================
      조회 헬퍼
   ===================================================== */
   function dayTodos(key) {
@@ -1514,13 +1687,28 @@
     return null;
   }
 
+  /* 설정에 등록된 분류 순서 (미분류·없는 분류는 맨 뒤) */
+  function catOrderIndex(catId) {
+    if (!catId) return state.categories.length;
+    for (var i = 0; i < state.categories.length; i++) {
+      if (state.categories[i].id === catId) return i;
+    }
+    return state.categories.length;
+  }
+
+  /* 목록 정렬
+     ① 미완료 긴급 → ② 미완료 일반 → ③ 완료
+     각 묶음 안에서는 분류 순서대로 모으고, 같은 분류끼리는 추가한 순서를 지킵니다. */
   function sortedDay(key) {
     var arr = dayTodos(key);
     return arr.map(function (t, i) { return { t: t, i: i }; })
       .sort(function (a, b) {
-        var ua = a.t.urgent ? 0 : 1;
-        var ub = b.t.urgent ? 0 : 1;
-        if (ua !== ub) return ua - ub;
+        var ga = a.t.done ? 2 : (a.t.urgent ? 0 : 1);
+        var gb = b.t.done ? 2 : (b.t.urgent ? 0 : 1);
+        if (ga !== gb) return ga - gb;
+        var ca = catOrderIndex(a.t.categoryId);
+        var cb = catOrderIndex(b.t.categoryId);
+        if (ca !== cb) return ca - cb;
         return a.i - b.i;
       })
       .map(function (x) { return x.t; });
@@ -1565,6 +1753,7 @@
     renderList();
     renderMemo();
     renderTools();
+    renderSideCal();
     renderTodayButton();
   }
 
@@ -1954,6 +2143,7 @@
     renderList();
     renderProgress();
     renderFilters();
+    renderSideCal();
     if (done) {
       var arr = dayTodos(selectedDate);
       var allDone = arr.length > 0 && arr.every(function (x) { return x.done; });
@@ -2252,6 +2442,9 @@
     var catWrap = el('div', { class: 'cat-list' });
     catSection.appendChild(catWrap);
 
+    /* 글씨 크기 */
+    var fontSec = buildFontSection();
+
     /* 백업 */
     var backupSec = el('section', { class: 'sheet-section' });
     backupSec.appendChild(el('h3', {}, ['백업']));
@@ -2345,6 +2538,7 @@
     sheet.appendChild(el('div', { class: 'sheet-grip' }));
     sheet.appendChild(head);
     sheet.appendChild(catSection);
+    sheet.appendChild(fontSec.root);
     sheet.appendChild(backupSec);
     sheet.appendChild(syncSec);
     sheet.appendChild(dataSec);
@@ -2352,8 +2546,10 @@
     var close = showSheet(sheet, { onClose: function () {
       window.__plannerRefreshSettings = null;
       window.__plannerRefreshSync = null;
+      window.__plannerRefreshFont = null;
     } });
     window.__plannerRefreshSync = refreshSyncPanel;
+    window.__plannerRefreshFont = fontSec.refresh;
     refreshSyncPanel();
     closeBtn.addEventListener('click', close);
 
@@ -2414,6 +2610,7 @@
           editingId = null;
           draftCategoryId = state.categories[0].id;
           wipeStorage();
+          resetFontCfg();
           syncCfg = null;
           syncRev = 0;
           sync.lastAt = 0;
@@ -2470,19 +2667,19 @@
     return parts.join(', ');
   }
 
-  function openCalendar() {
-    var base = fromKey(selectedDate);
+  function scrollToTop() {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  /* 달력 한 달 뷰 — 상단 모달과 PC 우측 패널이 함께 씁니다 */
+  function buildCalendarView(opts) {
+    opts = opts || {};
+    var base = fromKey(opts.baseKey || selectedDate);
     var viewY = base.getFullYear();
     var viewM = base.getMonth();
+    var lastKey = opts.baseKey || selectedDate;
 
-    var sheet = el('div', { class: 'sheet calendar-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': '월간 달력' });
-    var closeBtn = el('button', { type: 'button', class: 'icon-btn', 'aria-label': '달력 닫기' }, [icon('close', 19)]);
-
-    sheet.appendChild(el('div', { class: 'sheet-grip' }));
-    sheet.appendChild(el('div', { class: 'sheet-head' }, [
-      el('h2', { class: 'sheet-title' }, ['달력']),
-      closeBtn
-    ]));
+    var root = el('div', { class: 'cal-view' });
 
     var prevBtn = el('button', { type: 'button', class: 'cal-nav', 'aria-label': '이전 달' });
     prevBtn.textContent = '\u2039';
@@ -2490,25 +2687,23 @@
     nextBtn.textContent = '\u203A';
     var title = el('div', { class: 'cal-title' });
     var todayBtn = el('button', { type: 'button', class: 'cal-today' }, ['오늘']);
-    sheet.appendChild(el('div', { class: 'cal-head' }, [prevBtn, title, nextBtn, todayBtn]));
+    root.appendChild(el('div', { class: 'cal-head' }, [prevBtn, title, nextBtn, todayBtn]));
 
     var week = el('div', { class: 'cal-week' });
     ['일', '월', '화', '수', '목', '금', '토'].forEach(function (n, i) {
       week.appendChild(el('span', { class: i === 0 ? 'sun' : (i === 6 ? 'sat' : null) }, [n]));
     });
     var grid = el('div', { class: 'cal-grid' });
-    sheet.appendChild(week);
-    sheet.appendChild(grid);
+    root.appendChild(week);
+    root.appendChild(grid);
 
-    var legend = el('div', { class: 'cal-legend' });
-    [['urgent', '긴급'], ['pending', '남은 일'], ['done', '완료']].forEach(function (pair) {
-      legend.appendChild(el('span', {}, [el('i', { class: 'cal-dot ' + pair[0], 'aria-hidden': 'true' }), pair[1]]));
-    });
-    sheet.appendChild(legend);
-    sheet.appendChild(el('p', { class: 'cal-hint' }, ['날짜를 누르면 그날 기록으로 바로 이동해요.']));
-
-    var close = showSheet(sheet);
-    closeBtn.addEventListener('click', close);
+    if (opts.withLegend) {
+      var legend = el('div', { class: 'cal-legend' });
+      [['urgent', '긴급'], ['pending', '남은 일'], ['done', '완료']].forEach(function (pair) {
+        legend.appendChild(el('span', {}, [el('i', { class: 'cal-dot ' + pair[0], 'aria-hidden': 'true' }), pair[1]]));
+      });
+      root.appendChild(legend);
+    }
 
     function renderMonth() {
       title.textContent = viewY + '년 ' + (viewM + 1) + '월';
@@ -2532,30 +2727,94 @@
         cell.appendChild(dots);
         (function (key) {
           cell.addEventListener('click', function () {
-            close();
-            setDate(key);
-            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+            if (typeof opts.onPick === 'function') opts.onPick(key);
           });
         })(key);
         grid.appendChild(cell);
       }
     }
 
-    function shiftMonth(delta) {
-      var d = new Date(viewY, viewM + delta, 1);
+    function showMonth(y, m) {
+      var d = new Date(y, m, 1);
       viewY = d.getFullYear();
       viewM = d.getMonth();
       renderMonth();
     }
 
-    prevBtn.addEventListener('click', function () { shiftMonth(-1); });
-    nextBtn.addEventListener('click', function () { shiftMonth(1); });
+    prevBtn.addEventListener('click', function () { showMonth(viewY, viewM - 1); });
+    nextBtn.addEventListener('click', function () { showMonth(viewY, viewM + 1); });
     todayBtn.addEventListener('click', function () {
-      close();
-      setDate(todayKey());
+      if (typeof opts.onToday === 'function') opts.onToday(todayKey());
+      else {
+        var t = fromKey(todayKey());
+        showMonth(t.getFullYear(), t.getMonth());
+      }
     });
 
     renderMonth();
+
+    return {
+      root: root,
+      render: renderMonth,
+      /* 선택한 날짜가 다른 달로 바뀌었을 때만 그 달을 보여줍니다 (사용자가 달을 넘겨보던 위치는 유지) */
+      follow: function (key) {
+        if (!key || key === lastKey) return;
+        lastKey = key;
+        var d = fromKey(key);
+        viewY = d.getFullYear();
+        viewM = d.getMonth();
+      }
+    };
+  }
+
+  /* PC 우측 패널: 메모 아래 한 달 달력 */
+  var sideCalView = null;
+  function renderSideCal() {
+    if (!els.sideCal) return;
+    if (!sideCalView) {
+      els.sideCal.textContent = '';
+      els.sideCal.appendChild(el('div', { class: 'memo-head' }, [
+        el('span', { class: 'memo-label' }, ['달력']),
+        el('span', { class: 'memo-status' }, ['날짜를 누르면 이동'])
+      ]));
+      sideCalView = buildCalendarView({
+        withLegend: true,
+        onPick: function (key) { setDate(key); scrollToTop(); }
+      });
+      els.sideCal.appendChild(sideCalView.root);
+    }
+    sideCalView.follow(selectedDate);
+    sideCalView.render();
+  }
+
+  function openCalendar() {
+    var sheet = el('div', { class: 'sheet calendar-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': '월간 달력' });
+    var closeBtn = el('button', { type: 'button', class: 'icon-btn', 'aria-label': '달력 닫기' }, [icon('close', 19)]);
+
+    sheet.appendChild(el('div', { class: 'sheet-grip' }));
+    sheet.appendChild(el('div', { class: 'sheet-head' }, [
+      el('h2', { class: 'sheet-title' }, ['달력']),
+      closeBtn
+    ]));
+
+    var closeSheet = null;
+    var view = buildCalendarView({
+      withLegend: true,
+      onPick: function (key) {
+        if (closeSheet) closeSheet();
+        setDate(key);
+        scrollToTop();
+      },
+      onToday: function (key) {
+        if (closeSheet) closeSheet();
+        setDate(key);
+      }
+    });
+    sheet.appendChild(view.root);
+    sheet.appendChild(el('p', { class: 'cal-hint' }, ['날짜를 누르면 그날 기록으로 바로 이동해요.']));
+
+    closeSheet = showSheet(sheet);
+    closeBtn.addEventListener('click', closeSheet);
   }
 
   /* =====================================================
@@ -2612,7 +2871,14 @@
   });
 
   window.addEventListener('storage', function (e) {
-    if (!e.key || e.key.indexOf('dts_') !== 0) return;
+    if (!e.key) return;
+    if (e.key === FONT_KEY) {
+      fontCfg = readFontCfg();
+      applyFontCfg();
+      if (typeof window.__plannerRefreshFont === 'function') window.__plannerRefreshFont();
+      return;
+    }
+    if (e.key.indexOf('dts_') !== 0) return;
     try {
       var fresh = loadFromStorage();
       state = fresh.state;
@@ -2631,6 +2897,7 @@
     storageWarned = true;
     els.storageWarn.hidden = false;
   }
+  applyFontCfg();
   renderAll();
 
   /* 기기 간 동기화: 처음 열 때·다시 볼 때 최신 내용 당겨오기 */
