@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>데일리 할 일</title>
-<meta name="app-build" content="2026-12-03-catcal-fs">
+<meta name="app-build" content="2026-12-03-copy-next">
 <meta name="theme-color" content="#f4f5f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -344,6 +344,7 @@
   .icon-btn:active{transform:scale(.92);}
   .icon-btn:hover{background:var(--surface-2); color:var(--muted);}
   .icon-btn.danger:hover{background:var(--urgent-soft); color:var(--urgent);}
+  .icon-btn.copy-next:hover{background:var(--accent-soft); color:var(--accent);}
 
   /* 편집 패널 */
   .todo.editing{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ring), var(--shadow);}
@@ -631,6 +632,12 @@
     .cal-hint{margin-top:5px;}
   }
 
+  /* 아주 좁은 화면: 액션 버튼 3개가 들어가도 할 일 글자 영역 확보 */
+  @media (max-width:359px){
+    .check-hit{width:34px;}
+    .todo-actions .icon-btn{width:31px;}
+  }
+
   @media (min-width:560px){
     .app{padding:0 24px calc(46px + var(--safe-b));}
     .backdrop{align-items:center; padding:24px;}
@@ -838,6 +845,10 @@
     },
     upload: function (s) {
       return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>';
+    },
+    /* 다음 날로 붙여넣기 — 앞장(복사본)과 오른쪽 화살표 */
+    copyNext: function (s) {
+      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="3" width="11.5" height="14.5" rx="2.6"/><path d="M5 7.2V19a2.5 2.5 0 0 0 2.5 2.5H16"/><path d="M11.6 10.4h4.4"/><path d="m13.9 8.2 2.3 2.2-2.3 2.2"/></svg>';
     }
   };
 
@@ -1945,6 +1956,15 @@
     var delBtn = el('button', { type: 'button', class: 'icon-btn danger', 'aria-label': '삭제: ' + t.text }, [icon('trash', 16)]);
     delBtn.addEventListener('click', function () { deleteTodo(t.id); });
     actions.appendChild(editBtn);
+    /* 미완료 할 일에만: 수정·삭제 옆 '다음 날로 붙여넣기' */
+    if (!t.done) {
+      var nextBtn = el('button', {
+        type: 'button', class: 'icon-btn copy-next',
+        title: '다음 날로 붙여넣기', 'aria-label': '다음 날로 붙여넣기: ' + t.text
+      }, [icon('copyNext', 16)]);
+      nextBtn.addEventListener('click', function () { copyToNextDay(t.id); });
+      actions.appendChild(nextBtn);
+    }
     actions.appendChild(delBtn);
 
     li.appendChild(hit);
@@ -2171,6 +2191,36 @@
         toast('되돌렸어요');
       }
     });
+  }
+
+  /* 미완료 할 일을 다음 날 목록으로 복사합니다 (원래 항목은 그대로 둡니다).
+     같은 내용·분류의 미완료 항목이 다음 날에 이미 있으면 중복으로 넣지 않습니다. */
+  function copyToNextDay(id) {
+    var t = findTodo(selectedDate, id);
+    if (!t || t.done) return;
+
+    var nextKey = shiftKey(selectedDate, 1);
+    var arr = dayTodos(nextKey);
+    var textKey = String(t.text).trim().toLowerCase();
+    var catKey = t.categoryId || null;
+    var dup = arr.some(function (x) {
+      return !x.done && String(x.text).trim().toLowerCase() === textKey && (x.categoryId || null) === catKey;
+    });
+    if (dup) { toast('이미 다음 날에 같은 할 일이 있어요'); return; }
+
+    arr.push({
+      id: uid(),
+      text: t.text,
+      urgent: !!t.urgent,
+      categoryId: catKey,
+      done: false,
+      createdAt: Date.now()
+    });
+    save();
+    renderAll();
+
+    var d = fromKey(nextKey);
+    toast('다음 날(' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일) 할 일에 추가했어요');
   }
 
   function carryOver() {
